@@ -4,7 +4,12 @@ Only explicitly approved releases receive dated release entries. Development com
 
 ## Unreleased
 
-### Compiler 1.3.26 (development)
+- Decompiler 1.0.26 remains the next development project; no decompiler has been released.
+- Next interpreter and compiler development targets: 1.5.27 and 1.3.27. Neither is active or released yet.
+
+## 2026-12-06 — Interpreter 1.5.26 and compiler 1.3.26
+
+### Compiler 1.3.26
 - Established and validated the initial Mode 1 implementation and simple Modes 2–4.
 - Mode 2 initially used a block-count-based allocation capped at 24 dimensions. Replaced that approach with dimension reuse based on source loop spans and conditional nesting; removed the artificial ceiling. Modes 3–4 inherit the same improved layout, with their existing sharing strategies unchanged.
 - Mode 3 shares compatible immutable constants with static instruction cells; each relocation is checked for encoding compatibility.
@@ -14,14 +19,14 @@ Only explicitly approved releases receive dated release entries. Development com
 - Fixed the internal end-of-source sentinel: EOF is a valid DIMpl identifier, and an invalid EOF statement can no longer silently truncate a program.
 - Preserve binary64 signed zero in LET, INPUT coercion and unary negation. Copy/coercion uses SUB with positive zero; negation uses MUL with negative one. No dimensional allocation or entanglement strategy changes.
 
-### Interpreter 1.5.26 (development)
+### Interpreter 1.5.26
 - Accelerated axis-aligned vector and operand decoding while retaining general Arrow semantics.
 - Corrected the division-by-zero regression fixture: the previous fixture read the nonzero opcode as its divisor.
 
 - Send interactive prompts, STOP and interruption diagnostics to standard error, leaving numerical output on standard output.
 - Report exhausted input during INPUT as an execution error; preserve literal backslashes in filenames.
 
-### Compiler 1.3.26 — development scope
+### Compiler 1.3.26 — release scope
 
 The baseline compiler deliberately excludes:
 
@@ -46,9 +51,9 @@ Modes 3 and 4 use simple entanglement strategies. Correctness, deterministic out
 - Established version metadata, GPLv3 licensing documentation and source/output header conventions.
 - Separated official release versions from development targets.
 
-### Tool baselines
-- Interpreter 1.5.26 (DIM 1.5): development, baseline validated.
-- Compiler 1.3.26 (DIMpl 1.3, targeting DIM 1.5): development, baseline validated across all four modes.
-- Decompiler 1.0.26 (DIM 1.5 and DIMpl 1.3): planned, not implemented.
-
-No official tool release has been established in this repository. Historical changes and releases will be recorded when verified; no historical release dates are inferred.
+### Final release validation
+- Removed development qualifiers from the released tool headers, version diagnostics and generated DIM metadata. No functional changes to either tool.
+- Regenerated the 16 remaining DIMpl-derived DIM files with compiler 1.3.26. All memory entries are unchanged from the conformance-tested development images.
+- Verified all 66 independent example executions (64 compiled and two handwritten). Full release regression: 39 test methods passed, one decompiler test skipped, exit code 0. See [release test log](tests/test-run.txt) and [measured results](tests/results.csv).
+- Interpreter 1.5.26 (DIM 1.5) and compiler 1.3.26 (DIMpl 1.3, targeting DIM 1.5) are the approved release snapshot. Decompiler 1.0.26 is not released.
+- See [release notes](releases/2026-12-06.md). Historical changes and releases will be recorded when verified; no historical release dates are inferred.

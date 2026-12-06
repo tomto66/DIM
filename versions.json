@@ -7,15 +7,21 @@
     "interpreter": {
       "file": "interpreter/dim.py",
       "DIM": "1.5",
-      "last_released_version": null,
-      "development_version": "1.5.26"
+      "last_released_version": "1.5.26",
+      "development_version": null,
+      "next_development_version": "1.5.27",
+      "release_date": "2026-12-06",
+      "release_branch": "release/2026-12-06"
     },
     "compiler": {
       "file": "compiler/dimc.py",
       "DIMpl": "1.3",
       "DIM": "1.5",
-      "last_released_version": null,
-      "development_version": "1.3.26"
+      "last_released_version": "1.3.26",
+      "development_version": null,
+      "next_development_version": "1.3.27",
+      "release_date": "2026-12-06",
+      "release_branch": "release/2026-12-06"
     },
     "decompiler": {
       "file": "decompiler/dimd.py",

@@ -31,7 +31,7 @@ Each row below represents one complete square, in output order.
 
 Exercises nine nested loops, 36 duplicate checks, eight sum checks, conditional branches and repeated output. The purpose is to explore genuinely multidimensional control-flow layouts in compiler modes 2–4. The revised Mode 2–4 outputs reuse axes according to loop nesting: nine dimensions, and nine distinct Arrows during each execution. All eight solutions (72 numbers) passed in every mode.
 
-Expected solutions were checked with an independent enumeration of the same search algorithm and verified against the actual development compiler and interpreter.
+Expected solutions were checked with an independent enumeration of the same search algorithm and verified against the released compiler 1.3.26 and interpreter 1.5.26.
 
 ## Generated DIM programs
 

@@ -21,7 +21,7 @@ Each number is output separately. Very large limits may encounter floating-point
 
 Demonstrates iterative computation, temporary variables and conditional termination.
 
-All listed cases passed in all four modes using compiler 1.3.26 and interpreter 1.5.26 (development).
+All listed cases passed in all four modes using released compiler 1.3.26 and interpreter 1.5.26.
 
 ## Generated DIM programs
 

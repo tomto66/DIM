@@ -10,15 +10,15 @@ The official language specifications and documentation are available at [the DIM
 
 The machine-readable version metadata is maintained in [versions.json](versions.json).
 
-| Component | Development baseline |
-| --- | --- |
-| DIM language | 1.5 |
-| DIMpl language | 1.3 |
-| DIM interpreter (interpreter/dim.py) | 1.5.26 |
-| DIMpl compiler (compiler/dimc.py) | 1.3.26 |
-| DIM decompiler (decompiler/dimd.py) | 1.0.26 |
+| Component | Released version | Development / next target |
+| --- | --- | --- |
+| DIM language | 1.5 | — |
+| DIMpl language | 1.3 | — |
+| DIM interpreter (interpreter/dim.py) | 1.5.26 | 1.5.27 (next target) |
+| DIMpl compiler (compiler/dimc.py) | 1.3.26 | 1.3.27 (next target) |
+| DIM decompiler (decompiler/dimd.py) | Not released | 1.0.26 (development) |
 
-These are development targets, not official tool releases. The interpreter and all four compiler modes have passed the current example baseline and [pre-release specification-conformance checks](tests/CONFORMANCE.md); the decompiler remains planned.
+Interpreter 1.5.26 and compiler 1.3.26 were approved for release on 6 December 2026. See the [release notes](releases/2026-12-06.md), the [frozen release branch](https://github.com/tomto66/DIM/tree/release/2026-12-06) and [specification-conformance report](tests/CONFORMANCE.md). The decompiler remains planned.
 
 ### Versioning rules
 
@@ -28,7 +28,7 @@ These are development targets, not official tool releases. The interpreter and a
 - The decompiler's version prefix is maintained independently.
 - The third component of each tool version is an independently incrementing revision number, initially 26. It has no calendar-year meaning.
 - Version numbers are release numbers, not build numbers. Keep the development version unchanged across development commits and tests.
-- Maintain separate last_released_version and development_version fields for each tool. A null last_released_version means no official release has been established in this repository; it does not deny historical releases.
+- Maintain separate last_released_version and development_version fields for each tool. A null last_released_version means no official release has been established in this repository; it does not deny historical releases. A null development_version means no new development revision is active; next_development_version records the reserved next target. Released tools keep their released version until new development begins.
 - Only Tom Tollenaere's explicit approval authorizes an official release or advancement of release numbers. On approval, freeze the release snapshot, record its date and version, and establish the next development version as authorized. Do not reset revisions when language versions change.
 - Maintain [CHANGELOG.md](CHANGELOG.md) with pending changes under Unreleased; move them into dated release entries only upon explicit release approval.
 - Mark development tool output as unreleased, including generated file metadata and --version, so it cannot be confused with an official release.
@@ -56,8 +56,8 @@ The interpreter must provide its own version and supported DIM version through -
 
 ## Tools and examples
 
-- [interpreter/dim.py](interpreter/dim.py): reference DIM interpreter, development version 1.5.26.
-- [compiler/dimc.py](compiler/dimc.py): DIMpl-to-DIM compiler, development version 1.3.26, with [four compilation modes](compiler/README.md).
+- [interpreter/dim.py](interpreter/dim.py): reference DIM interpreter, released version 1.5.26.
+- [compiler/dimc.py](compiler/dimc.py): DIMpl-to-DIM compiler, released version 1.3.26, with [four compilation modes](compiler/README.md).
 - decompiler/dimd.py: planned DIM decompiler, development target 1.0.26.
 - [examples/](examples/README.md): four DIMpl programs, 16 actual compiler-generated DIM files and two handwritten DIM programs.
 - [tests/](tests/README.md): local regression tests and [measured example results](tests/results.csv).

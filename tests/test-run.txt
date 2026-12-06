@@ -40,6 +40,6 @@ test_published_generated (test_examples.ExampleTests.test_published_generated) .
 test_roundtrip (test_future.FutureTests.test_roundtrip) ... skipped 'Decompiler not implemented'
 
 ----------------------------------------------------------------------
-Ran 40 tests in 85.869s
+Ran 40 tests in 86.401s
 
 OK (skipped=1)

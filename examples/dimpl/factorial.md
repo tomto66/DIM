@@ -19,7 +19,7 @@ Supply one nonnegative integer N. The program initializes F to 1, multiplies F b
 
 Demonstrates INPUT, LET, arithmetic, LABEL, IF, GOTO, OUTPUT and STOP. Negative and fractional inputs are outside the intended domain. Large results are subject to floating-point rounding or overflow.
 
-All listed cases passed in all four modes using compiler 1.3.26 and interpreter 1.5.26 (development).
+All listed cases passed in all four modes using released compiler 1.3.26 and interpreter 1.5.26.
 
 ## Generated DIM programs
 

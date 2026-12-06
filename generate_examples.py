@@ -1,5 +1,5 @@
 # GNU GPL version 3; https://dimlanguage.wordpress.com
-# DIM 1.5 / DIMpl 1.3 development baseline
+# DIM 1.5 / DIMpl 1.3 release baseline
 """Regenerate published DIM examples and record actual interpreter results."""
 import csv
 import hashlib
@@ -21,7 +21,7 @@ def verify(path, cases, mode, compiler):
         m=Machine.load(path)
         initial=m.get((0,)*m.d)
         row=dict(program=path.stem,mode=mode,case=i,compiler=compiler,
-                 interpreter=interpreter_version+' (development)',dimensions=m.d,
+                 interpreter=interpreter_version,dimensions=m.d,
                  populated_cells=len(m.memory),spatial_shared_cells=metadata.get('Spatial shared cells',''),
                  allocated_temporal_reuse_cells=metadata.get('Temporal reused cells',''),
                  inputs=json.dumps(case['inputs'],separators=(',',':')),
@@ -48,7 +48,7 @@ def main():
             path=ROOT/'examples/dim/generated'/f'mode-{mode}'/f'{src.stem}.dim'
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(compile_source(src.read_text(encoding='utf-8'),mode,src.name).encode('utf-8'))
-            rows.extend(verify(path,cases,mode,VERSION+' (development)'))
+            rows.extend(verify(path,cases,mode,VERSION))
     for path in sorted((ROOT/'examples/dim/handwritten').glob('*.dim')):
         cases=json.loads(path.with_suffix('.tests.json').read_text(encoding='utf-8'))['cases']
         rows.extend(verify(path,cases,'handwritten',''))

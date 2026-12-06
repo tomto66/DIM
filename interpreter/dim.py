@@ -1,8 +1,8 @@
 # (C) 2010 Tom Tollenaere
 # GNU GPL version 3
 # https://dimlanguage.wordpress.com
-# DIM interpreter 1.5.26 (development); DIM language 1.5
-"""DIM reference interpreter, development version 1.5.26."""
+# DIM interpreter 1.5.26; DIM language 1.5
+"""DIM reference interpreter, version 1.5.26."""
 import math
 import re
 import shlex
@@ -150,14 +150,14 @@ class Machine:
 def main():
     m = Machine()
     if sys.argv[1:] == ['--version']:
-        print(f'DIM interpreter {__version__} (development); DIM language 1.5')
+        print(f'DIM interpreter {__version__}; DIM language 1.5')
         return 0
     if len(sys.argv)>2:
         print('Usage: python dim.py [filename]',file=sys.stderr); return 2
     if len(sys.argv)==2:
         try: m = Machine.load(sys.argv[1])
         except (ValueError,OSError) as e: print(f'Error: {e}',file=sys.stderr); return 1
-    print(f'DIM interpreter {__version__} (development); DIM language 1.5',file=sys.stderr)
+    print(f'DIM interpreter {__version__}; DIM language 1.5',file=sys.stderr)
     while True:
         try:
             print('DIM> ', end='', file=sys.stderr, flush=True)

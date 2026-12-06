@@ -1,8 +1,8 @@
 # (C) 2010 Tom Tollenaere
 # GNU GPL version 3
 # https://dimlanguage.wordpress.com
-# Compiler 1.3.26 (development); DIMpl 1.3 -> DIM 1.5
-"""Baseline DIMpl compiler, four development modes."""
+# Compiler 1.3.26; DIMpl 1.3 -> DIM 1.5
+"""Baseline DIMpl compiler, four compilation modes."""
 import argparse
 import math
 import re
@@ -430,7 +430,7 @@ def compile_source(source, mode=1, filename="<source>"):
     else:
         d, cells, spatial, temporal = dimensional_image(compiler, mode)
     filename = filename.replace("\n", " ").replace("\r", " ")
-    header = [f"DIM {d}", f"REM Compiler: dimc.py {VERSION} (development)",
+    header = [f"DIM {d}", f"REM Compiler: dimc.py {VERSION}",
               "REM DIMpl: 1.3", "REM DIM: 1.5", f"REM Mode: {mode}",
               f"REM Source: {filename}", "REM https://dimlanguage.wordpress.com",
               f"REM Spatial shared cells: {spatial}", f"REM Temporal reused cells: {temporal}"]
@@ -438,7 +438,7 @@ def compile_source(source, mode=1, filename="<source>"):
 
 def main():
     p = argparse.ArgumentParser(description="DIMpl baseline compiler")
-    p.add_argument("--version", action="version", version=f"dimc.py {VERSION} (development); DIMpl 1.3 -> DIM 1.5")
+    p.add_argument("--version", action="version", version=f"dimc.py {VERSION}; DIMpl 1.3 -> DIM 1.5")
     p.add_argument("source", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--mode", type=int, choices=range(1,5), default=1)

@@ -1,6 +1,6 @@
-# DIMpl compiler — development baseline
+# DIMpl compiler — release 1.3.26
 
-Compiler 1.3.26 (development), DIMpl 1.3 to DIM 1.5. Not officially released.
+Compiler 1.3.26, DIMpl 1.3 to DIM 1.5. Released 6 December 2026. See [release notes](../releases/2026-12-06.md).
 
 | Mode | Representation |
 |---|---|
