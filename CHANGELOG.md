@@ -4,6 +4,8 @@ Only explicitly approved releases receive dated release entries. Development com
 
 ## Unreleased
 
+- Added initial implementations of compiler modes 2–4 and extended example tests to all four modes. Python execution and generated example publication remain pending.
+
 - Added initial compiler Mode 1 implementation; Modes 2–4 and regression validation remain pending.
 
 ### Compiler 1.3.26 — development scope
