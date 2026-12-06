@@ -11,8 +11,9 @@ class ExampleTests(unittest.TestCase):
         for source in sources:
             data = json.loads(source.with_suffix(".tests.json").read_text(encoding="utf-8"))
             for case in data["cases"]:
-                with self.subTest(source=source.name, inputs=case["inputs"]):
-                    actual = (source_run(source.read_text(encoding="utf-8"), case["inputs"])
+              for mode in (range(1,5) if extension == "dimpl" else (1,)):
+                with self.subTest(source=source.name, inputs=case["inputs"], mode=mode):
+                    actual = (source_run(source.read_text(encoding="utf-8"), case["inputs"], mode)
                               if extension == "dimpl" else execute(Machine.load(source), case["inputs"]))
                     expected = case["expected"]
                     self.assertEqual(len(actual), len(expected))
