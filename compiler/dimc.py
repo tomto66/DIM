@@ -326,8 +326,13 @@ def dimensional_image(compiler, mode):
         # Internal temporaries are written before any reachable read.
         for k in compiler.data:
             if k[0] == "internal":
+                old = data[k]
                 data[k] = origin
-                cells = build()
+                try:
+                    cells = build()
+                except ValueError:
+                    data[k] = old
+                    continue
                 break
     return d,cells
 
