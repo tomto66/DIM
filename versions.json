@@ -1,0 +1,27 @@
+{
+  "languages": {
+    "DIM": "1.5",
+    "DIMpl": "1.3"
+  },
+  "tools": {
+    "interpreter": {
+      "file": "dim.py",
+      "version": "1.5.26",
+      "DIM": "1.5"
+    },
+    "compiler": {
+      "file": "dimc.py",
+      "version": "1.3.26",
+      "DIMpl": "1.3",
+      "DIM": "1.5"
+    },
+    "decompiler": {
+      "file": "dimd.py",
+      "version": "1.0.26",
+      "DIM": "1.5",
+      "DIMpl": "1.3"
+    }
+  },
+  "website": "https://dimlanguage.wordpress.com",
+  "license": "GPL-3.0-only"
+}
