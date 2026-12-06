@@ -5,9 +5,15 @@ Compiler 1.3.26 (development), DIMpl 1.3 to DIM 1.5. Not officially released.
 | Mode | Representation |
 |---|---|
 | 1 — Linear | One dimension, constant Arrow, sequential code and separate data. |
-| 2 — Dimensional | Basic blocks lie along different axes. ARROW instructions normalize direction for IF transfers. Dimension count depends on control flow, with a current ceiling of 24. Code and computational data are separate. |
+| 2 — Dimensional | Basic blocks reuse coordinate axes according to source control-flow nesting. ARROW instructions normalize direction for IF transfers. No artificial upper dimension limit. Code and computational data are separate. |
 | 3 — Spatial | Mode 2 plus sharing of immutable constants with compatible static code cells. Trial relocations are rebuilt and checked for encoding compatibility. |
 | 4 — Spatiotemporal | Mode 3 plus reuse of the one-time entry trampoline for an internal temporary, when one exists. |
+
+### Dimensional allocation shared by Modes 2–4
+
+The compiler identifies lexical loop spans from backward source GOTOs, merges backedges to the same header and allocates an axis by loop nesting depth. Branch checks inside a loop reuse that loop's axis. Outside loops, source IF nesting determines the axis; sequential IF statements and generated comparison helpers do not each create a dimension. The routing axis can also carry executable blocks, so it need not add a dimension to the loop nesting depth. A two-dimensional minimum distinguishes dimensional modes from Mode 1. This is a deterministic baseline heuristic, not a proof of minimum possible dimensionality for arbitrary control-flow graphs. The previous hardcoded maximum of 24 dimensions is removed.
+
+Modes 3 and 4 inherit this allocation unchanged. No additional entanglement optimisation is introduced here. Future entanglement-driven dimensional allocation is deferred.
 
 Strategies are deterministic and intentionally simple. Mode 4 may overwrite the origin, which is not a generated branch target; reload the original DIM file before independent runs. A program with no temporary (e.g. output_666) need not exhibit temporal reuse. Sharing does not guarantee a smaller sparse image: changed coordinate values can require additional populated cells.
 

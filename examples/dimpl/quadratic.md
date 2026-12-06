@@ -30,6 +30,6 @@ All listed cases passed in all four modes using compiler 1.3.26 and interpreter 
 
 ## Generated DIM programs
 
-[Mode 1 (1D)](../dim/generated/mode-1/quadratic.dim) · [Mode 2 (24D)](../dim/generated/mode-2/quadratic.dim) · [Mode 3 (24D)](../dim/generated/mode-3/quadratic.dim) · [Mode 4 (24D)](../dim/generated/mode-4/quadratic.dim)
+[Mode 1 (1D)](../dim/generated/mode-1/quadratic.dim) · [Mode 2 (2D)](../dim/generated/mode-2/quadratic.dim) · [Mode 3 (2D)](../dim/generated/mode-3/quadratic.dim) · [Mode 4 (2D)](../dim/generated/mode-4/quadratic.dim)
 
 [Machine-readable test cases](quadratic.tests.json) · [Measured results](../../tests/results.csv)

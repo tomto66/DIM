@@ -46,3 +46,15 @@ class CompilerTests(unittest.TestCase):
                     if mode==4:
                         self.assertIn("REM Temporal reused cells: 1",image.splitlines())
                         self.assertNotEqual(m.memory[(0,)*m.d],initial[(0,)*m.d])
+
+    def test_dimension_reuse(self):
+        # Sequential branches reuse the same axis; low-level comparison
+        # helpers must not inflate dimensionality.
+        sequential = "\n".join("IF 1 = 1 THEN OUTPUT 1" for _ in range(30))
+        for mode in (2,3,4):
+            with self.subTest(mode=mode):
+                self.assertEqual(compile_source(sequential,mode).splitlines()[0],"DIM 2")
+                self.assertEqual(source_run(sequential,mode=mode),[1]*30)
+                for name, dimensions in [("quadratic",2),("magic_square",9)]:
+                    src=ROOT/"examples/dimpl"/f"{name}.dimpl"
+                    self.assertEqual(compile_source(src.read_text(encoding="utf-8"),mode).splitlines()[0],f"DIM {dimensions}")

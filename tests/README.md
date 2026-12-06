@@ -3,7 +3,7 @@
 Run `python run_tests.py` from the repository root. Standard-library unittest only.
 
 - [Interpreter unit tests](../interpreter/tests/test_dim.py).
-- [Compiler unit tests](../compiler/tests/test_dimc.py), including actual Arrow changes, spatial sharing and entry rewriting.
+- [Compiler unit tests](../compiler/tests/test_dimc.py), including actual Arrow changes, spatial sharing, entry rewriting and dimension reuse.
 - [Example tests](test_examples.py): compile and execute all four modes, independently execute the published DIM images, and test the handwritten programs. Published images must also match fresh compiler output byte for byte.
 - Test data: adjacent .tests.json files in [examples/dimpl](../examples/dimpl/) and [examples/dim/handwritten](../examples/dim/handwritten/).
 - [Future functionality](test_future.py): the decompiler remains explicitly skipped.
@@ -20,7 +20,7 @@ The CSV records actual outputs and instruction counts (including STOP), dimensio
 
 - DIM 1.5, DIMpl 1.3; compiler 1.3.26 and interpreter 1.5.26 (development).
 - 17 DIMpl cases per mode, 68 compiled-file executions plus two handwritten executions: **70/70 passed** in the generation report.
-- Full regression suite: **15 passed, one decompiler skip**, 16 test methods in total, exit code 0. The suite exercised 68 freshly compiled and 68 published-file cases separately, plus two handwritten cases and the unit tests. See [test-run.txt](test-run.txt).
+- Full regression suite: **16 passed, one decompiler skip**, 17 test methods in total, exit code 0. The suite exercised 68 freshly compiled and 68 published-file cases separately, plus two handwritten cases and the unit tests. See [test-run.txt](test-run.txt).
 - No GitHub Actions workflow is configured. Running tests does not release or increment versions.
 
 Passing these cases establishes a development regression baseline, not a proof of equivalence for all possible DIMpl programs or inputs.

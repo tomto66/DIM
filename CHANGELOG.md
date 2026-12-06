@@ -6,7 +6,7 @@ Only explicitly approved releases receive dated release entries. Development com
 
 ### Compiler 1.3.26 (development)
 - Established and validated the initial Mode 1 implementation and simple Modes 2–4.
-- Mode 2 places basic blocks along different coordinate axes, using ARROW and IF for control transfers. Current dimensionality is capped at 24.
+- Mode 2 initially used a block-count-based allocation capped at 24 dimensions. Replaced that approach with dimension reuse based on source loop spans and conditional nesting; removed the artificial ceiling. Modes 3–4 inherit the same improved layout, with their existing sharing strategies unchanged.
 - Mode 3 shares compatible immutable constants with static instruction cells; each relocation is checked for encoding compatibility.
 - Mode 4 additionally reuses the one-time entry trampoline for a compiler temporary when one exists. Fresh loading is required for independent runs.
 - Omit integer zero cells from sparse compiler output; retain floating-point zeros needed for numerical semantics. Generated REM metadata records allocated spatial and temporal sharing.
@@ -30,7 +30,7 @@ Modes 3 and 4 use simple entanglement strategies. Correctness, deterministic out
 ### Examples and validation
 - Replaced provisional reconstructed output with actual compiler output for all five DIMpl examples in all four modes (20 files).
 - Added local generation and measurement script, separate fresh-compilation and published-image tests, and mode-specific regression tests.
-- 70/70 independent example executions passed. Full local regression suite: 15 test methods passed; one decompiler test skipped. Measured results and test log are retained under tests/.
+- 70/70 independent example executions passed. After revising dimensional allocation, regenerated all 20 files and reran all 70 independent example cases successfully. Full local regression suite: 16 test methods passed; one decompiler test skipped. Added a dimension-reuse regression covering sequential IFs and the quadratic and magic-square benchmarks. Mode 1 images are byte-identical to the previous development snapshot. Measured results and test log are retained under tests/.
 - Updated example catalog and test instructions.
 
 ### Repository

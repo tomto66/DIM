@@ -144,6 +144,9 @@ class Compiler:
         self.data = {}
         self.labels = {}
         self.serial = 0
+        self.conditional_depth = 0
+        self.instruction_depths = []
+        self.source_gotos = []
         self.zero = self.constant(0.0)
 
     def fresh(self):
@@ -167,6 +170,7 @@ class Compiler:
 
     def emit(self, op, *args):
         self.code.append((op, args))
+        self.instruction_depths.append(self.conditional_depth)
 
     def mark(self, k):
         if k in self.labels:
@@ -212,8 +216,11 @@ class Compiler:
         elif t == "LABEL":
             self.mark(("label", a[1]))
         elif t == "GOTO":
-            self.jump(("label", a[1]))
+            target = ("label", a[1])
+            self.source_gotos.append((len(self.code), target))
+            self.jump(target)
         elif t == "IF":
+            self.conditional_depth += 1
             op, left, right = a[1]
             x, y = self.expression(left), self.expression(right)
             z = self.temp()
@@ -239,6 +246,7 @@ class Compiler:
             if a[3] is not None:
                 self.statement(a[3])
             self.mark(done)
+            self.conditional_depth -= 1
 
     def compile(self, source):
         for a in Parser(source).block():
@@ -264,6 +272,38 @@ class Compiler:
             cells[addresses[k]] = n
         return cells
 
+def block_axes(compiler, blocks):
+    """Reuse axes according to source loop and conditional nesting.
+
+    Backward source GOTOs define lexical loop spans. Merge backedges to
+    the same header; strictly contained spans add a nesting level, while
+    sequential or crossing spans can reuse axes. Compiler-generated IFs
+    and jumps do not count as additional source branches.
+    """
+    ends = {}
+    for pos, target in compiler.source_gotos:
+        start = compiler.labels[target]
+        if start <= pos:
+            ends[start] = max(ends.get(start, start), pos + 1)
+    loops = sorted(ends.items(), key=lambda span: (span[0], -span[1]))
+    levels = []
+    for start, end in loops:
+        level = 1 + max((depth for lo, hi, depth in levels
+                         if lo <= start and end <= hi and (lo, hi) != (start, end)),
+                        default=0)
+        levels.append((start, end, level))
+    axes = []
+    for start, end in blocks:
+        depth = max((depth for lo, hi, depth in levels if lo <= start < hi), default=0)
+        # Inside loops, branch checks reuse the loop axis. Outside loops,
+        # source IF nesting determines the axis, not the number of IFs.
+        axes.append(depth - 1 if depth else max(compiler.instruction_depths[start:end], default=0))
+    # Dimensional modes retain a genuinely two-dimensional minimum layout.
+    if not any(axes):
+        axes = [1] * len(blocks)
+    return max(2, 1 + max(axes)), axes
+
+
 def dimensional_image(compiler, mode):
     # Basic blocks run along different coordinate axes. Entry and exit
     # stubs normalize the Arrow to e1 for transfers between blocks.
@@ -271,14 +311,18 @@ def dimensional_image(compiler, mode):
     starts = sorted({0, *compiler.labels.values(),
                      *(i+1 for i,(op,_) in enumerate(code[:-1]) if op in (0,7))})
     blocks = list(zip(starts, starts[1:]+[len(code)]))
-    d = min(24, 1+len(blocks), max(2,1+sum(op==7 for op,_ in code)))
+    d, axes = block_axes(compiler, blocks)
     origin = (0,)*d
     def axis_address(x):
         return (x,) + (0,)*(d-1)
     def move(p, axis, n=1):
         return p[:axis]+(p[axis]+n,)+p[axis+1:]
     # Each block occupies a disjoint slab in the first dimension.
-    loc = {i:axis_address((j+1)*(6*d+4)) for j,(i,_) in enumerate(blocks)}
+    # Axis-zero blocks execute directly on the routing axis, so reserve
+    # enough space for the longest such block and its terminal transfer.
+    slab = max(6*d+4, max((sum(1+d*len(args) for _,args in code[i:end]) + 4*d+1
+                          for (i,end),axis in zip(blocks,axes) if axis == 0), default=0))
+    loc = {i:axis_address((j+1)*slab) for j,(i,_) in enumerate(blocks)}
     labels = {k:loc[i] for k,i in compiler.labels.items()}
     data = {k:axis_address(-1-i) for i,k in enumerate(compiler.data)}
     # Vectors used by ARROW are distinct from computational data.
@@ -306,9 +350,12 @@ def dimensional_image(compiler, mode):
         # The origin is a one-time entry trampoline, never a branch target.
         emit(origin,0,7,[zero,loc[0],loc[0],loc[0]])
         for b,(i,end) in enumerate(blocks):
-            axis = 1+b%(d-1)
-            q = emit(loc[i],0,8,[enter[axis]])
-            p = move(q,axis)
+            axis = axes[b]
+            if axis == 0:
+                p = loc[i]
+            else:
+                q = emit(loc[i],0,8,[enter[axis]])
+                p = move(q,axis)
             terminal = code[end-1][0]
             body_end = end-1 if terminal==7 else end
             for op,args in code[i:body_end]:
@@ -316,8 +363,9 @@ def dimensional_image(compiler, mode):
                 p = move(q,axis)
             if terminal==0:
                 continue
-            q = emit(p,axis,8,[leave[axis]])
-            p = move(q,0)
+            if axis != 0:
+                q = emit(p,axis,8,[leave[axis]])
+                p = move(q,0)
             if terminal==7:
                 emit(p,0,7,operands(code[end-1][1]))
             else:

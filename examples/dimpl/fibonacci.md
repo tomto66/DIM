@@ -25,6 +25,6 @@ All listed cases passed in all four modes using compiler 1.3.26 and interpreter 
 
 ## Generated DIM programs
 
-[Mode 1 (1D)](../dim/generated/mode-1/fibonacci.dim) · [Mode 2 (8D)](../dim/generated/mode-2/fibonacci.dim) · [Mode 3 (8D)](../dim/generated/mode-3/fibonacci.dim) · [Mode 4 (8D)](../dim/generated/mode-4/fibonacci.dim)
+[Mode 1 (1D)](../dim/generated/mode-1/fibonacci.dim) · [Mode 2 (2D)](../dim/generated/mode-2/fibonacci.dim) · [Mode 3 (2D)](../dim/generated/mode-3/fibonacci.dim) · [Mode 4 (2D)](../dim/generated/mode-4/fibonacci.dim)
 
 [Machine-readable test cases](fibonacci.tests.json) · [Measured results](../../tests/results.csv)
