@@ -5,20 +5,20 @@
   },
   "tools": {
     "interpreter": {
-      "file": "dim.py",
+      "file": "interpreter/dim.py",
       "DIM": "1.5",
       "last_released_version": null,
       "development_version": "1.5.26"
     },
     "compiler": {
-      "file": "dimc.py",
+      "file": "compiler/dimc.py",
       "DIMpl": "1.3",
       "DIM": "1.5",
       "last_released_version": null,
       "development_version": "1.3.26"
     },
     "decompiler": {
-      "file": "dimd.py",
+      "file": "decompiler/dimd.py",
       "DIM": "1.5",
       "DIMpl": "1.3",
       "last_released_version": null,
