@@ -1,0 +1,11 @@
+REM Factorial of a nonnegative integer
+INPUT N
+LET F = 1
+LABEL LOOP
+IF N <= 1 THEN GOTO DONE
+LET F = F * N
+LET N = N - 1
+GOTO LOOP
+LABEL DONE
+OUTPUT F
+STOP
