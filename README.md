@@ -27,7 +27,11 @@ These are the agreed baseline versions for the planned tool implementations, not
 - The first two components of the compiler version follow the DIMpl version it implements.
 - The decompiler's version prefix is maintained independently.
 - The third component of each tool version is an independently incrementing revision number, initially 26. It has no calendar-year meaning.
-- Increment the revision for each new release of that tool. Do not reset it when the language version changes.
+- Version numbers are release numbers, not build numbers. Keep the development version unchanged across development commits and tests.
+- Maintain separate last_released_version and development_version fields for each tool. A null last_released_version means no official release has been established in this repository; it does not deny historical releases.
+- Only Tom Tollenaere's explicit approval authorizes an official release or advancement of release numbers. On approval, freeze the release snapshot, record its date and version, and establish the next development version as authorized. Do not reset revisions when language versions change.
+- Maintain [CHANGELOG.md](CHANGELOG.md) with pending changes under Unreleased; move them into dated release entries only upon explicit release approval.
+- Mark development tool output as unreleased, including generated file metadata and --version, so it cannot be confused with an official release.
 - A tool-only change does not require a language version change.
 - Record supported language versions explicitly in versions.json, including the compiler's target DIM version and the decompiler's supported DIM and DIMpl versions.
 - Keep embedded tool metadata and versions.json synchronized. Tools must remain independently downloadable and executable without versions.json at runtime.
