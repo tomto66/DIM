@@ -1,2 +1,64 @@
 # DIM
-A multidimensional esotheric language
+
+A multidimensional esoteric programming language.
+
+DIM is the machine language; DIMpl is a programming language compiled into DIM.
+
+The official language specifications and documentation are available at [the DIM website](https://dimlanguage.wordpress.com).
+
+## Versions
+
+The machine-readable version metadata is maintained in [versions.json](versions.json).
+
+| Component | Initial repository baseline |
+| --- | --- |
+| DIM language | 1.5 |
+| DIMpl language | 1.3 |
+| DIM interpreter (dim.py) | 1.5.26 |
+| DIMpl compiler (dimc.py) | 1.3.26 |
+| DIM decompiler (dimd.py) | 1.0.26 |
+
+These are the agreed baseline versions for the planned tool implementations, not a claim that the tools have already been released.
+
+### Versioning rules
+
+- DIM and DIMpl have independent language versions.
+- The first two components of the interpreter version follow the DIM version it implements.
+- The first two components of the compiler version follow the DIMpl version it implements.
+- The decompiler's version prefix is maintained independently.
+- The third component of each tool version is an independently incrementing revision number, initially 26. It has no calendar-year meaning.
+- Increment the revision for each new release of that tool. Do not reset it when the language version changes.
+- A tool-only change does not require a language version change.
+- Record supported language versions explicitly in versions.json, including the compiler's target DIM version and the decompiler's supported DIM and DIMpl versions.
+- Keep embedded tool metadata and versions.json synchronized. Tools must remain independently downloadable and executable without versions.json at runtime.
+
+For example, an interpreter may progress from 1.5.26 to 1.5.27 and then to 1.6.28 when implementing DIM 1.6.
+
+## Source code headers
+
+All Python tools must identify their copyright, licence, official website, tool version and supported language versions.
+
+The interpreter and compiler retain the copyright notice (C) 2010 Tom Tollenaere. The decompiler retains (C) 2021 Tom Tollenaere. All three are licensed under GNU GPL version 3. Obsolete AT references are omitted.
+
+## Generated files and tool output
+
+Compiler-generated DIM files must include REM metadata identifying the compiler and its version, DIMpl source version, DIM target version, compilation mode, source filename and official website.
+
+Decompiler-generated files must include REM metadata identifying the decompiler and its version, DIM source version, DIMpl target version, source filename and official website.
+
+REM metadata is informational only. Tools must ignore it when processing programs; they must not use it to enforce compatibility, reject programs or issue compatibility warnings.
+
+The interpreter must provide its own version and supported DIM version through --version. Version diagnostics must not contaminate the numerical output of an executing DIM program.
+
+## Planned tools
+
+- dim.py: reference DIM interpreter.
+- dimc.py: DIMpl-to-DIM compiler.
+- dimd.py: DIM decompiler.
+- examples/: example DIM and DIMpl programs.
+- tests/: regression tests.
+- self-interpreter/: experimental DIM-in-DIM implementations.
+
+## Licence
+
+The software is licensed under the GNU General Public License, version 3 (GPL-3.0-only). See [LICENSE](LICENSE) for the full licence text.
