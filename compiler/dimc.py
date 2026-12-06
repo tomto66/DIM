@@ -2,7 +2,7 @@
 # GNU GPL version 3
 # https://dimlanguage.wordpress.com
 # Compiler 1.3.26 (development); DIMpl 1.3 -> DIM 1.5
-"""Baseline DIMpl compiler. Modes 2–4 are not yet implemented."""
+"""Baseline DIMpl compiler, four development modes."""
 import argparse
 import math
 import re
@@ -264,15 +264,87 @@ class Compiler:
             cells[addresses[k]] = n
         return cells
 
+def dimensional_image(compiler, mode):
+    # Every instruction occupies a separate lane. IF transfers between lanes.
+    # Arrow remains e1; all other axes are used by instruction locations.
+    code = compiler.code
+    d = min(24, max(2, 1 + sum(op == 7 for op, _ in code)))
+    origin = (0,) * d
+    def lane(i):
+        p = [0] * d
+        p[1 + i % (d-1)] = 1 + i // (d-1)
+        return tuple(p)
+    loc = [lane(i) for i in range(len(code))]
+    labels = {k: loc[i] for k,i in compiler.labels.items()}
+    data = {k: (-1-i,) + (0,)*(d-1) for i,k in enumerate(compiler.data)}
+    def build():
+        cells = {}
+        def emit(p, op, args):
+            values = [op] + [n for a in args for n in a]
+            for j,n in enumerate(values):
+                cells[(p[0]+j,)+p[1:]] = n
+            return (p[0]+len(values),)+p[1:]
+        zero = data[compiler.zero]
+        emit(origin,7,[zero,loc[0],loc[0],loc[0]])
+        for i,(op,args) in enumerate(code):
+            operands = [data[k] if k in data else labels[k] for k in args]
+            end = emit(loc[i],op,operands)
+            if op not in (0,7):
+                emit(end,7,[zero,loc[i+1],loc[i+1],loc[i+1]])
+        for k,p in data.items():
+            n = compiler.data[k]
+            if p in cells and cells[p] != n:
+                # A temporal reuse cell retains its initial instruction value.
+                if not (mode == 4 and p == origin and k[0] == "internal"):
+                    raise ValueError("Incompatible shared cell")
+            elif p not in cells or k[0] == "constant":
+                cells[p] = n
+        return cells
+    cells = build()
+    if mode >= 3:
+        # Share immutable constants with non-entry instruction operand cells.
+        # Integer-valued floats are valid vector components.
+        for k,n in compiler.data.items():
+            if k[0] != "constant" or k == compiler.zero:
+                continue
+            old = data[k]
+            for p,v in sorted(cells.items()):
+                if p[0] <= 0 or p in data.values() or v != n:
+                    continue
+                data[k] = p
+                try:
+                    candidate = build()
+                except ValueError:
+                    data[k] = old
+                    continue
+                if len(candidate) < len(cells):
+                    cells = candidate
+                    break
+                data[k] = old
+    if mode == 4:
+        # Entry trampoline is never revisited by generated control flow.
+        # Internal temporaries are written before any reachable read.
+        for k in compiler.data:
+            if k[0] == "internal":
+                data[k] = origin
+                cells = build()
+                break
+    return d,cells
+
 def compile_source(source, mode=1, filename="<source>"):
-    if mode != 1:
-        raise ValueError("Modes 2–4 are not implemented in this development snapshot")
-    cells = Compiler().compile(source)
+    if mode not in (1,2,3,4):
+        raise ValueError("Invalid compilation mode")
+    compiler = Compiler()
+    linear = compiler.compile(source)
+    if mode == 1:
+        d, cells = 1, {(p,):n for p,n in linear.items()}
+    else:
+        d, cells = dimensional_image(compiler, mode)
     filename = filename.replace("\n", " ").replace("\r", " ")
-    header = ["DIM 1", f"REM Compiler: dimc.py {VERSION} (development)",
+    header = [f"DIM {d}", f"REM Compiler: dimc.py {VERSION} (development)",
               "REM DIMpl: 1.3", "REM DIM: 1.5", f"REM Mode: {mode}",
               f"REM Source: {filename}", "REM https://dimlanguage.wordpress.com"]
-    return "\n".join(header + [f"{n} {p}" for p,n in sorted(cells.items())]) + "\n"
+    return "\n".join(header + [f"{n} " + " ".join(map(str,p)) for p,n in sorted(cells.items())]) + "\n"
 
 def main():
     p = argparse.ArgumentParser(description="DIMpl baseline compiler")
