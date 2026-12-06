@@ -64,6 +64,13 @@ class Machine:
         return self.memory.get(p, 0)
 
     def vector(self, p, a):
+        # Most compiler-generated arrows are axis-aligned. Avoid D squared
+        # coordinate arithmetic when decoding vectors along a single axis.
+        axes = [j for j, v in enumerate(a) if v]
+        if len(axes) == 1:
+            j = axes[0]
+            head, tail, start, stride = p[:j], p[j+1:], p[j], a[j]
+            return tuple(exact(self.get(head + (start+i*stride,) + tail)) for i in range(self.d))
         return tuple(exact(self.get(advance(p,a,i))) for i in range(self.d))
 
     def step(self, read=input, write=print):
@@ -74,7 +81,12 @@ class Machine:
         if o == 0:
             return False
         k = COUNTS[o]
-        v = [self.vector(advance(p,a,1+j*self.d),a) for j in range(k)]
+        if a == (1,) + (0,)*(self.d-1):
+            # Decode axis-aligned operands without repeatedly advancing D-tuples.
+            start, tail, d, get = p[0]+1, p[1:], self.d, self.get
+            v = [tuple(exact(get((i,)+tail)) for i in range(start+j*d,start+(j+1)*d)) for j in range(k)]
+        else:
+            v = [self.vector(advance(p,a,1+j*self.d),a) for j in range(k)]
         q = advance(p,a,k*self.d)
         nxt = advance(q,a)
         if o == 1:

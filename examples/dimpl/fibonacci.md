@@ -21,4 +21,10 @@ Each number is output separately. Very large limits may encounter floating-point
 
 Demonstrates iterative computation, temporary variables and conditional termination.
 
-The test cases are expected results; validation with the current development compiler and interpreter is pending.
+All listed cases passed in all four modes using compiler 1.3.26 and interpreter 1.5.26 (development).
+
+## Generated DIM programs
+
+[Mode 1 (1D)](../dim/generated/mode-1/fibonacci.dim) · [Mode 2 (8D)](../dim/generated/mode-2/fibonacci.dim) · [Mode 3 (8D)](../dim/generated/mode-3/fibonacci.dim) · [Mode 4 (8D)](../dim/generated/mode-4/fibonacci.dim)
+
+[Machine-readable test cases](fibonacci.tests.json) · [Measured results](../../tests/results.csv)

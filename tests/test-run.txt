@@ -1,0 +1,21 @@
+test_arithmetic (test_dim.InterpreterTests.test_arithmetic) ... ok
+test_cursor (test_dim.InterpreterTests.test_cursor) ... ok
+test_errors (test_dim.InterpreterTests.test_errors) ... ok
+test_file_roundtrip (test_dim.InterpreterTests.test_file_roundtrip) ... ok
+test_if (test_dim.InterpreterTests.test_if) ... ok
+test_io (test_dim.InterpreterTests.test_io) ... ok
+test_all_modes (test_dimc.CompilerTests.test_all_modes) ... ok
+test_comparisons (test_dimc.CompilerTests.test_comparisons) ... ok
+test_expressions (test_dimc.CompilerTests.test_expressions) ... ok
+test_invalid (test_dimc.CompilerTests.test_invalid) ... ok
+test_metadata (test_dimc.CompilerTests.test_metadata) ... ok
+test_nested (test_dimc.CompilerTests.test_nested) ... ok
+test_dimpl (test_examples.ExampleTests.test_dimpl) ... ok
+test_handwritten (test_examples.ExampleTests.test_handwritten) ... ok
+test_published_generated (test_examples.ExampleTests.test_published_generated) ... ok
+test_roundtrip (test_future.FutureTests.test_roundtrip) ... skipped 'Decompiler not implemented'
+
+----------------------------------------------------------------------
+Ran 16 tests in 199.441s
+
+OK (skipped=1)

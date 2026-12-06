@@ -26,4 +26,10 @@ If A is zero, solve the linear or constant equation instead. Otherwise compute t
 
 Demonstrates nested arithmetic expressions, branching, iterative numerical approximation and multiple outputs. This is a compiler benchmark, not a numerically robust solver for extreme coefficients. Rounding, cancellation, overflow and the absolute tolerance can affect accuracy.
 
-The test cases are expected results; validation with the current development compiler and interpreter is pending.
+All listed cases passed in all four modes using compiler 1.3.26 and interpreter 1.5.26 (development).
+
+## Generated DIM programs
+
+[Mode 1 (1D)](../dim/generated/mode-1/quadratic.dim) · [Mode 2 (24D)](../dim/generated/mode-2/quadratic.dim) · [Mode 3 (24D)](../dim/generated/mode-3/quadratic.dim) · [Mode 4 (24D)](../dim/generated/mode-4/quadratic.dim)
+
+[Machine-readable test cases](quadratic.tests.json) · [Measured results](../../tests/results.csv)

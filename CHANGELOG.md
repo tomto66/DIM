@@ -4,9 +4,16 @@ Only explicitly approved releases receive dated release entries. Development com
 
 ## Unreleased
 
-- Added initial implementations of compiler modes 2–4 and extended example tests to all four modes. Python execution and generated example publication remain pending.
+### Compiler 1.3.26 (development)
+- Established and validated the initial Mode 1 implementation and simple Modes 2–4.
+- Mode 2 places basic blocks along different coordinate axes, using ARROW and IF for control transfers. Current dimensionality is capped at 24.
+- Mode 3 shares compatible immutable constants with static instruction cells; each relocation is checked for encoding compatibility.
+- Mode 4 additionally reuses the one-time entry trampoline for a compiler temporary when one exists. Fresh loading is required for independent runs.
+- Omit integer zero cells from sparse compiler output; retain floating-point zeros needed for numerical semantics. Generated REM metadata records allocated spatial and temporal sharing.
 
-- Added initial compiler Mode 1 implementation; Modes 2–4 and regression validation remain pending.
+### Interpreter 1.5.26 (development)
+- Accelerated axis-aligned vector and operand decoding while retaining general Arrow semantics.
+- Corrected the division-by-zero regression fixture: the previous fixture read the nonzero opcode as its divisor.
 
 ### Compiler 1.3.26 — development scope
 
@@ -18,17 +25,22 @@ The baseline compiler deliberately excludes:
 - Artificial obfuscation.
 - Optimisation specifically targeting resistance to decompilation.
 
-Modes 3 and 4 will use simple entanglement strategies. Correctness, deterministic output and computational equivalence across all four modes take precedence. These are deliberate scope decisions, not implemented features.
+Modes 3 and 4 use simple entanglement strategies. Correctness, deterministic output and computational equivalence across all four modes take precedence. These exclusions remain deliberate scope decisions.
 
-- Moved the development interpreter to `interpreter/dim.py`; established dedicated tool directory paths.
+### Examples and validation
+- Replaced provisional reconstructed output with actual compiler output for all five DIMpl examples in all four modes (20 files).
+- Added local generation and measurement script, separate fresh-compilation and published-image tests, and mode-specific regression tests.
+- 70/70 independent example executions passed. Full local regression suite: 15 test methods passed; one decompiler test skipped. Measured results and test log are retained under tests/.
+- Updated example catalog and test instructions.
 
 ### Repository
+- Moved the development interpreter to `interpreter/dim.py`; established dedicated tool directory paths.
 - Established version metadata, GPLv3 licensing documentation and source/output header conventions.
 - Separated official release versions from development targets.
 
-### Planned tool baselines
-- Interpreter 1.5.26 (DIM 1.5).
-- Compiler 1.3.26 (DIMpl 1.3, targeting DIM 1.5).
-- Decompiler 1.0.26 (DIM 1.5 and DIMpl 1.3).
+### Tool baselines
+- Interpreter 1.5.26 (DIM 1.5): development, baseline validated.
+- Compiler 1.3.26 (DIMpl 1.3, targeting DIM 1.5): development, baseline validated across all four modes.
+- Decompiler 1.0.26 (DIM 1.5 and DIMpl 1.3): planned, not implemented.
 
-Implementation and regression testing remain pending. No official tool release has been established in this repository. Historical changes and releases will be recorded when verified; no historical release dates are inferred.
+No official tool release has been established in this repository. Historical changes and releases will be recorded when verified; no historical release dates are inferred.

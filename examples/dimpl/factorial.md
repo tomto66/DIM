@@ -19,4 +19,10 @@ Supply one nonnegative integer N. The program initializes F to 1, multiplies F b
 
 Demonstrates INPUT, LET, arithmetic, LABEL, IF, GOTO, OUTPUT and STOP. Negative and fractional inputs are outside the intended domain. Large results are subject to floating-point rounding or overflow.
 
-The test cases are expected results; validation with the current development compiler and interpreter is pending.
+All listed cases passed in all four modes using compiler 1.3.26 and interpreter 1.5.26 (development).
+
+## Generated DIM programs
+
+[Mode 1 (1D)](../dim/generated/mode-1/factorial.dim) · [Mode 2 (9D)](../dim/generated/mode-2/factorial.dim) · [Mode 3 (9D)](../dim/generated/mode-3/factorial.dim) · [Mode 4 (9D)](../dim/generated/mode-4/factorial.dim)
+
+[Machine-readable test cases](factorial.tests.json) · [Measured results](../../tests/results.csv)

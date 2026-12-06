@@ -29,6 +29,12 @@ Each row below represents one complete square, in output order.
 
 ## Compiler benchmark
 
-Exercises nine nested loops, 36 duplicate checks, eight sum checks, conditional branches and repeated output. The purpose is to explore genuinely multidimensional control-flow layouts in compiler modes 2–4. A dimensionality above 20 is a research goal, not a guaranteed property of the source program.
+Exercises nine nested loops, 36 duplicate checks, eight sum checks, conditional branches and repeated output. The purpose is to explore genuinely multidimensional control-flow layouts in compiler modes 2–4. The current Mode 2–4 outputs use 24 dimensions, and each execution traverses 24 distinct Arrows. All eight solutions (72 numbers) passed in every mode.
 
-Expected solutions were checked with an independent enumeration of the same search algorithm. Compilation and execution with the current DIM tools remain to be validated.
+Expected solutions were checked with an independent enumeration of the same search algorithm and verified against the actual development compiler and interpreter.
+
+## Generated DIM programs
+
+[Mode 1 (1D)](../dim/generated/mode-1/magic_square.dim) · [Mode 2 (24D)](../dim/generated/mode-2/magic_square.dim) · [Mode 3 (24D)](../dim/generated/mode-3/magic_square.dim) · [Mode 4 (24D)](../dim/generated/mode-4/magic_square.dim)
+
+[Machine-readable test cases](magic_square.tests.json) · [Measured results](../../tests/results.csv)

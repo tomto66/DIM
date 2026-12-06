@@ -34,6 +34,7 @@ class InterpreterTests(unittest.TestCase):
         for op, error in [(99,ValueError),(6,ZeroDivisionError),(8,ValueError)]:
             m = Machine()
             m.memory[(0,)]=op
+            if op==6: m.memory.update({(1,):10,(2,):11,(3,):12,(10,):7,(11,):0})
             if op==8: m.memory[(1,)]=10
             with self.assertRaises(error): m.step()
             self.assertEqual(m.cursor,(0,))

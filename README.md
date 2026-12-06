@@ -10,7 +10,7 @@ The official language specifications and documentation are available at [the DIM
 
 The machine-readable version metadata is maintained in [versions.json](versions.json).
 
-| Component | Initial repository baseline |
+| Component | Development baseline |
 | --- | --- |
 | DIM language | 1.5 |
 | DIMpl language | 1.3 |
@@ -18,7 +18,7 @@ The machine-readable version metadata is maintained in [versions.json](versions.
 | DIMpl compiler (compiler/dimc.py) | 1.3.26 |
 | DIM decompiler (decompiler/dimd.py) | 1.0.26 |
 
-These are the agreed baseline versions for the planned tool implementations, not a claim that the tools have already been released.
+These are development targets, not official tool releases. The interpreter and all four compiler modes have passed the current example baseline; the decompiler remains planned.
 
 ### Versioning rules
 
@@ -54,14 +54,16 @@ REM metadata is informational only. Tools must ignore it when processing program
 
 The interpreter must provide its own version and supported DIM version through --version. Version diagnostics must not contaminate the numerical output of an executing DIM program.
 
-## Planned tools
+## Tools and examples
 
-- interpreter/dim.py: reference DIM interpreter.
-- compiler/dimc.py: DIMpl-to-DIM compiler.
-- decompiler/dimd.py: DIM decompiler.
-- examples/: example DIM and DIMpl programs.
-- interpreter/tests/, compiler/tests/, decompiler/tests/: tool-specific regression tests.
-- self-interpreter/: experimental DIM-in-DIM implementations.
+- [interpreter/dim.py](interpreter/dim.py): reference DIM interpreter, development version 1.5.26.
+- [compiler/dimc.py](compiler/dimc.py): DIMpl-to-DIM compiler, development version 1.3.26, with [four compilation modes](compiler/README.md).
+- decompiler/dimd.py: planned DIM decompiler, development target 1.0.26.
+- [examples/](examples/README.md): five DIMpl programs, 20 actual compiler-generated DIM files and two handwritten DIM programs.
+- [tests/](tests/README.md): local regression tests and [measured example results](tests/results.csv).
+- self-interpreter/: planned experimental DIM-in-DIM implementations.
+
+From the repository root, run `python run_tests.py` to validate the current baseline. Run `python generate_examples.py` to regenerate the published examples and measured results. Reload a DIM file before each independent run, especially in Mode 4.
 
 ## Licence
 

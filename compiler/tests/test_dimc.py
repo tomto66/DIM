@@ -21,3 +21,28 @@ class CompilerTests(unittest.TestCase):
         for line in ["DIM 1","REM DIMpl: 1.3","REM DIM: 1.5","REM Mode: 1","REM Source: sample.dimpl"]:
             self.assertIn(line,result.splitlines())
 
+    def test_all_modes(self):
+        source = "LET X = 2+3\nIF X > 0 THEN OUTPUT X ELSE OUTPUT 0\nSTOP"
+        for mode in range(1,5):
+            with self.subTest(mode=mode):
+                self.assertEqual(source_run(source, mode=mode),[5])
+                with tempfile.TemporaryDirectory() as d:
+                    p=Path(d)/"test.dim"
+                    image=compile_source(source,mode)
+                    p.write_text(image,encoding="utf-8")
+                    m=Machine.load(p)
+                    arrows={m.arrow}; out=[]
+                    initial=dict(m.memory)
+                    for _ in range(1000):
+                        if not m.step(write=out.append): break
+                        arrows.add(m.arrow)
+                    else: self.fail("Instruction limit exceeded")
+                    self.assertEqual(out,[5])
+                    if mode==1: self.assertEqual(len(arrows),1)
+                    else: self.assertGreater(len(arrows),1)
+                    if mode==3:
+                        self.assertNotIn("REM Spatial shared cells: 0",image.splitlines())
+                        self.assertEqual(m.memory[(0,)*m.d],initial[(0,)*m.d])
+                    if mode==4:
+                        self.assertIn("REM Temporal reused cells: 1",image.splitlines())
+                        self.assertNotEqual(m.memory[(0,)*m.d],initial[(0,)*m.d])

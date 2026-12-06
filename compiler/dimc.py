@@ -265,47 +265,78 @@ class Compiler:
         return cells
 
 def dimensional_image(compiler, mode):
-    # Every instruction occupies a separate lane. IF transfers between lanes.
-    # Arrow remains e1; all other axes are used by instruction locations.
+    # Basic blocks run along different coordinate axes. Entry and exit
+    # stubs normalize the Arrow to e1 for transfers between blocks.
     code = compiler.code
-    d = min(24, max(2, 1 + sum(op == 7 for op, _ in code)))
-    origin = (0,) * d
-    def lane(i):
-        p = [0] * d
-        p[1 + i % (d-1)] = 1 + i // (d-1)
-        return tuple(p)
-    loc = [lane(i) for i in range(len(code))]
-    labels = {k: loc[i] for k,i in compiler.labels.items()}
-    data = {k: (-1-i,) + (0,)*(d-1) for i,k in enumerate(compiler.data)}
+    starts = sorted({0, *compiler.labels.values(),
+                     *(i+1 for i,(op,_) in enumerate(code[:-1]) if op in (0,7))})
+    blocks = list(zip(starts, starts[1:]+[len(code)]))
+    d = min(24, 1+len(blocks), max(2,1+sum(op==7 for op,_ in code)))
+    origin = (0,)*d
+    def axis_address(x):
+        return (x,) + (0,)*(d-1)
+    def move(p, axis, n=1):
+        return p[:axis]+(p[axis]+n,)+p[axis+1:]
+    # Each block occupies a disjoint slab in the first dimension.
+    loc = {i:axis_address((j+1)*(6*d+4)) for j,(i,_) in enumerate(blocks)}
+    labels = {k:loc[i] for k,i in compiler.labels.items()}
+    data = {k:axis_address(-1-i) for i,k in enumerate(compiler.data)}
+    # Vectors used by ARROW are distinct from computational data.
+    ndata = len(data)
+    enter = {j:axis_address(-ndata-d*j) for j in range(1,d)}
+    leave = {j:axis_address(-ndata-d*d-j) for j in range(1,d)}
     def build():
         cells = {}
-        def emit(p, op, args):
+        def put(p, n):
+            if p in cells:
+                raise ValueError("Overlapping block encodings")
+            cells[p] = n
+        def emit(p, axis, op, args):
             values = [op] + [n for a in args for n in a]
             for j,n in enumerate(values):
-                cells[(p[0]+j,)+p[1:]] = n
-            return (p[0]+len(values),)+p[1:]
+                put(move(p,axis,j),n)
+            return move(p,axis,len(values)-1)
+        def operands(args):
+            return [data[k] if k in data else labels[k] for k in args]
+        for axis in range(1,d):
+            for j in range(d):
+                put(move(enter[axis],0,j),int(j==axis))
+                put(move(leave[axis],axis,j),int(j==0))
         zero = data[compiler.zero]
-        emit(origin,7,[zero,loc[0],loc[0],loc[0]])
-        for i,(op,args) in enumerate(code):
-            operands = [data[k] if k in data else labels[k] for k in args]
-            end = emit(loc[i],op,operands)
-            if op not in (0,7):
-                emit(end,7,[zero,loc[i+1],loc[i+1],loc[i+1]])
+        # The origin is a one-time entry trampoline, never a branch target.
+        emit(origin,0,7,[zero,loc[0],loc[0],loc[0]])
+        for b,(i,end) in enumerate(blocks):
+            axis = 1+b%(d-1)
+            q = emit(loc[i],0,8,[enter[axis]])
+            p = move(q,axis)
+            terminal = code[end-1][0]
+            body_end = end-1 if terminal==7 else end
+            for op,args in code[i:body_end]:
+                q = emit(p,axis,op,operands(args))
+                p = move(q,axis)
+            if terminal==0:
+                continue
+            q = emit(p,axis,8,[leave[axis]])
+            p = move(q,0)
+            if terminal==7:
+                emit(p,0,7,operands(code[end-1][1]))
+            else:
+                emit(p,0,7,[zero,loc[end],loc[end],loc[end]])
         for k,p in data.items():
             n = compiler.data[k]
             if p in cells and cells[p] != n:
-                # A temporal reuse cell retains its initial instruction value.
-                if not (mode == 4 and p == origin and k[0] == "internal"):
+                if not (mode==4 and p==origin and k[0]=="internal"):
                     raise ValueError("Incompatible shared cell")
-            elif p not in cells or k[0] == "constant":
+            elif p not in cells or k[0]=="constant":
                 cells[p] = n
         return cells
     cells = build()
+    spatial = temporal = 0
     if mode >= 3:
-        # Share immutable constants with non-entry instruction operand cells.
-        # Integer-valued floats are valid vector components.
+        # Share immutable constants with compatible static code cells.
+        # Rebuild and validate every trial relocation before accepting it.
         for k,n in compiler.data.items():
-            if k[0] != "constant" or k == compiler.zero:
+            if k[0] != "constant":
                 continue
             old = data[k]
             for p,v in sorted(cells.items()):
@@ -319,11 +350,12 @@ def dimensional_image(compiler, mode):
                     continue
                 if len(candidate) < len(cells):
                     cells = candidate
+                    spatial += 1
                     break
                 data[k] = old
     if mode == 4:
-        # Entry trampoline is never revisited by generated control flow.
         # Internal temporaries are written before any reachable read.
+        # No generated control-flow target can return to the trampoline.
         for k in compiler.data:
             if k[0] == "internal":
                 old = data[k]
@@ -333,8 +365,9 @@ def dimensional_image(compiler, mode):
                 except ValueError:
                     data[k] = old
                     continue
+                temporal = 1
                 break
-    return d,cells
+    return d,cells,spatial,temporal
 
 def compile_source(source, mode=1, filename="<source>"):
     if mode not in (1,2,3,4):
@@ -343,13 +376,15 @@ def compile_source(source, mode=1, filename="<source>"):
     linear = compiler.compile(source)
     if mode == 1:
         d, cells = 1, {(p,):n for p,n in linear.items()}
+        spatial = temporal = 0
     else:
-        d, cells = dimensional_image(compiler, mode)
+        d, cells, spatial, temporal = dimensional_image(compiler, mode)
     filename = filename.replace("\n", " ").replace("\r", " ")
     header = [f"DIM {d}", f"REM Compiler: dimc.py {VERSION} (development)",
               "REM DIMpl: 1.3", "REM DIM: 1.5", f"REM Mode: {mode}",
-              f"REM Source: {filename}", "REM https://dimlanguage.wordpress.com"]
-    return "\n".join(header + [f"{n} " + " ".join(map(str,p)) for p,n in sorted(cells.items())]) + "\n"
+              f"REM Source: {filename}", "REM https://dimlanguage.wordpress.com",
+              f"REM Spatial shared cells: {spatial}", f"REM Temporal reused cells: {temporal}"]
+    return "\n".join(header + [f"{n} " + " ".join(map(str,p)) for p,n in sorted(cells.items()) if not (type(n) is int and n == 0)]) + "\n"
 
 def main():
     p = argparse.ArgumentParser(description="DIMpl baseline compiler")
