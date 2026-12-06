@@ -90,7 +90,11 @@ class Machine:
         q = advance(p,a,k*self.d)
         nxt = advance(q,a)
         if o == 1:
-            self.memory[v[0]] = number(read())
+            try:
+                value = number(read())
+            except EOFError as e:
+                raise ValueError("End of input during INPUT") from e
+            self.memory[v[0]] = value
         elif o == 2:
             write(self.get(v[0]))
         elif 3 <= o <= 6:
@@ -156,7 +160,13 @@ def main():
     print(f'DIM interpreter {__version__} (development); DIM language 1.5',file=sys.stderr)
     while True:
         try:
-            t = shlex.split(input('DIM> '))
+            print('DIM> ', end='', file=sys.stderr, flush=True)
+            # Quoting groups filenames; backslashes remain path characters.
+            lexer = shlex.shlex(input(), posix=True)
+            lexer.whitespace_split = True
+            lexer.commenters = ''
+            lexer.escape = ''
+            t = list(lexer)
             if not t: continue
             c,args = t[0].upper(),t[1:]
             counts = {'DIM':1,'LOAD':1,'SAVE':1,'LIST':0,'SET':m.d+1,'GET':m.d,'ARROW':m.d,'CURSOR':m.d,'REGISTERS':0,'RUN':0,'STEP':0,'CONTINUE':0,'EXIT':0}
@@ -177,11 +187,11 @@ def main():
             elif c=='REGISTERS':
                 print('Cursor:',*m.cursor); print('Arrow:',*m.arrow)
             elif c=='STEP':
-                if not m.step(): print('STOP')
+                if not m.step(): print('STOP', file=sys.stderr)
             elif c in ('RUN','CONTINUE'):
                 if c=='RUN': m.reset()
                 m.run()
-        except KeyboardInterrupt: print('\nInterrupted')
+        except KeyboardInterrupt: print('\nInterrupted', file=sys.stderr)
         except EOFError: return 0
         except (ValueError,ArithmeticError,OSError) as e: print(f'Error: {e}',file=sys.stderr)
 

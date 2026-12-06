@@ -18,7 +18,7 @@ The machine-readable version metadata is maintained in [versions.json](versions.
 | DIMpl compiler (compiler/dimc.py) | 1.3.26 |
 | DIM decompiler (decompiler/dimd.py) | 1.0.26 |
 
-These are development targets, not official tool releases. The interpreter and all four compiler modes have passed the current example baseline; the decompiler remains planned.
+These are development targets, not official tool releases. The interpreter and all four compiler modes have passed the current example baseline and [pre-release specification-conformance checks](tests/CONFORMANCE.md); the decompiler remains planned.
 
 ### Versioning rules
 
@@ -52,7 +52,7 @@ Decompiler-generated files must include REM metadata identifying the decompiler 
 
 REM metadata is informational only. Tools must ignore it when processing programs; they must not use it to enforce compatibility, reject programs or issue compatibility warnings.
 
-The interpreter must provide its own version and supported DIM version through --version. Version diagnostics must not contaminate the numerical output of an executing DIM program.
+The interpreter must provide its own version and supported DIM version through --version. Version diagnostics must not contaminate the numerical output of an executing DIM program. Interactive prompts, STOP reports and errors are written to standard error; numerical output is written to standard output.
 
 ## Tools and examples
 

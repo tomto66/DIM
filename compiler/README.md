@@ -19,6 +19,10 @@ Strategies are deterministic and intentionally simple. Mode 4 may overwrite the 
 
 Integer zero cells are omitted because unpopulated memory reads as zero. Float zeros are retained to preserve numerical types. REM metadata identifies the tool, languages, mode, source and allocated shared cells. It remains informational.
 
+## Numerical conformance
+
+DIMpl arithmetic uses binary64. Assignments and input coercion subtract positive zero to preserve the sign of a floating-point zero, and unary negation multiplies by negative one. Comparison lowering avoids overflow when finite operands have opposite signs. The end-of-source marker is internal, not a reserved DIMpl identifier. See the [pre-release conformance report](../tests/CONFORMANCE.md).
+
 ## Use
 
 ```sh

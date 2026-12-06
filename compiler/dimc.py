@@ -30,7 +30,7 @@ def tokenize(source):
             out.append(t)
             p = m.end()
         out.append(";")
-    return out + ["EOF"]
+    return out + [None]  # Internal sentinel, never a source identifier.
 
 class Parser:
     def __init__(self, source):
@@ -44,7 +44,7 @@ class Parser:
         t = self.peek()
         if expected is not None and t != expected:
             raise ValueError(f"Expected {expected}, found {t}")
-        if t == "EOF":
+        if t is None:
             raise ValueError("Unexpected end of source")
         self.i += 1
         return t
@@ -128,7 +128,7 @@ class Parser:
             return (t, cond, yes, no)
         raise ValueError("Unknown statement: " + t)
 
-    def block(self, end="EOF"):
+    def block(self, end=None):
         a = []
         self.skip()
         while self.peek() != end:
@@ -191,7 +191,7 @@ class Compiler:
             if a[1] == "+":
                 return x
             z = self.temp()
-            self.emit(4, self.zero, x, z)
+            self.emit(5, self.constant(-1.0), x, z)  # Preserve the sign of zero.
             return z
         x, y = self.expression(a[2]), self.expression(a[3])
         z = self.temp()
@@ -204,11 +204,13 @@ class Compiler:
             for s in a[1]:
                 self.statement(s)
         elif t == "LET":
-            self.emit(3, self.expression(a[2]), self.zero, self.var(a[1]))
+            # Subtract +0.0 rather than adding it: preserve binary64 -0.0.
+            self.emit(4, self.expression(a[2]), self.zero, self.var(a[1]))
         elif t == "INPUT":
             v = self.var(a[1])
             self.emit(1, v)
-            self.emit(3, v, self.zero, v)
+            # Coerce integer DIM input to binary64 without losing signed zero.
+            self.emit(4, v, self.zero, v)
         elif t == "OUTPUT":
             self.emit(2, self.expression(a[1]))
         elif t == "STOP":

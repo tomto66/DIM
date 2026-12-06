@@ -11,9 +11,15 @@ Only explicitly approved releases receive dated release entries. Development com
 - Mode 4 additionally reuses the one-time entry trampoline for a compiler temporary when one exists. Fresh loading is required for independent runs.
 - Omit integer zero cells from sparse compiler output; retain floating-point zeros needed for numerical semantics. Generated REM metadata records allocated spatial and temporal sharing.
 
+- Fixed the internal end-of-source sentinel: EOF is a valid DIMpl identifier, and an invalid EOF statement can no longer silently truncate a program.
+- Preserve binary64 signed zero in LET, INPUT coercion and unary negation. Copy/coercion uses SUB with positive zero; negation uses MUL with negative one. No dimensional allocation or entanglement strategy changes.
+
 ### Interpreter 1.5.26 (development)
 - Accelerated axis-aligned vector and operand decoding while retaining general Arrow semantics.
 - Corrected the division-by-zero regression fixture: the previous fixture read the nonzero opcode as its divisor.
+
+- Send interactive prompts, STOP and interruption diagnostics to standard error, leaving numerical output on standard output.
+- Report exhausted input during INPUT as an execution error; preserve literal backslashes in filenames.
 
 ### Compiler 1.3.26 — development scope
 
@@ -31,6 +37,7 @@ Modes 3 and 4 use simple entanglement strategies. Correctness, deterministic out
 - Replaced provisional reconstructed output with actual compiler output for all five DIMpl examples in all four modes (20 files).
 - Added local generation and measurement script, separate fresh-compilation and published-image tests, and mode-specific regression tests.
 - 70/70 independent example executions passed. After revising dimensional allocation, regenerated all 20 files and reran all 70 independent example cases successfully. Full local regression suite: 16 test methods passed; one decompiler test skipped. Added a dimension-reuse regression covering sequential IFs and the quadratic and magic-square benchmarks. Mode 1 images are byte-identical to the previous development snapshot. Measured results and test log are retained under tests/.
+- Final pre-release conformance pass: added 23 test methods covering numerical limits, signed zero, arbitrary-precision integers and addresses, unusual control flow, decoding and self-modification, input and file errors, and CLI behaviour. All 20 DIM outputs regenerated; 70/70 independent example executions passed. Full suite: 39 passed, one decompiler skip. The dimensional allocation remains unchanged. See [conformance report](tests/CONFORMANCE.md).
 - Updated example catalog and test instructions.
 
 ### Repository

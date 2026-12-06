@@ -4,6 +4,20 @@ test_errors (test_dim.InterpreterTests.test_errors) ... ok
 test_file_roundtrip (test_dim.InterpreterTests.test_file_roundtrip) ... ok
 test_if (test_dim.InterpreterTests.test_if) ... ok
 test_io (test_dim.InterpreterTests.test_io) ... ok
+test_aliasing_and_self_modifying_instructions (test_dim_conformance.DIMConformanceTests.test_aliasing_and_self_modifying_instructions) ... ok
+test_arithmetic_errors_do_not_write_destination (test_dim_conformance.DIMConformanceTests.test_arithmetic_errors_do_not_write_destination) ... ok
+test_arrow_and_cursor_indirect_retrieval (test_dim_conformance.DIMConformanceTests.test_arrow_and_cursor_indirect_retrieval) ... ok
+test_bad_opcodes_vectors_and_input (test_dim_conformance.DIMConformanceTests.test_bad_opcodes_vectors_and_input) ... ok
+test_binary64_rounding_and_division (test_dim_conformance.DIMConformanceTests.test_binary64_rounding_and_division) ... ok
+test_cli_input_eof_is_reported (test_dim_conformance.DIMConformanceTests.test_cli_input_eof_is_reported) ... ok
+test_cli_preserves_literal_backslashes_in_paths (test_dim_conformance.DIMConformanceTests.test_cli_preserves_literal_backslashes_in_paths) ... ok
+test_cli_program_output_and_error_recovery (test_dim_conformance.DIMConformanceTests.test_cli_program_output_and_error_recovery) ... ok
+test_cli_step_continue_and_load_failure (test_dim_conformance.DIMConformanceTests.test_cli_step_continue_and_load_failure) ... ok
+test_context_dependent_instruction_identity (test_dim_conformance.DIMConformanceTests.test_context_dependent_instruction_identity) ... ok
+test_diagonal_and_negative_stride (test_dim_conformance.DIMConformanceTests.test_diagonal_and_negative_stride) ... ok
+test_exact_unbounded_integers_and_addresses (test_dim_conformance.DIMConformanceTests.test_exact_unbounded_integers_and_addresses) ... ok
+test_file_validation_and_roundtrip (test_dim_conformance.DIMConformanceTests.test_file_validation_and_roundtrip) ... ok
+test_if_decodes_even_untaken_operands (test_dim_conformance.DIMConformanceTests.test_if_decodes_even_untaken_operands) ... ok
 test_all_modes (test_dimc.CompilerTests.test_all_modes) ... ok
 test_comparisons (test_dimc.CompilerTests.test_comparisons) ... ok
 test_dimension_reuse (test_dimc.CompilerTests.test_dimension_reuse) ... ok
@@ -11,12 +25,21 @@ test_expressions (test_dimc.CompilerTests.test_expressions) ... ok
 test_invalid (test_dimc.CompilerTests.test_invalid) ... ok
 test_metadata (test_dimc.CompilerTests.test_metadata) ... ok
 test_nested (test_dimc.CompilerTests.test_nested) ... ok
+test_binary64_rounding_and_underflow (test_dimc_conformance.DIMplConformanceTests.test_binary64_rounding_and_underflow) ... ok
+test_comparison_extremes (test_dimc_conformance.DIMplConformanceTests.test_comparison_extremes) ... ok
+test_eof_is_not_a_language_keyword (test_dimc_conformance.DIMplConformanceTests.test_eof_is_not_a_language_keyword) ... ok
+test_execution_errors (test_dimc_conformance.DIMplConformanceTests.test_execution_errors) ... ok
+test_jump_into_conditional_and_crossing_loops (test_dimc_conformance.DIMplConformanceTests.test_jump_into_conditional_and_crossing_loops) ... ok
+test_nearest_else_and_global_variables (test_dimc_conformance.DIMplConformanceTests.test_nearest_else_and_global_variables) ... ok
+test_reject_invalid_grammar_and_labels (test_dimc_conformance.DIMplConformanceTests.test_reject_invalid_grammar_and_labels) ... ok
+test_signed_zero (test_dimc_conformance.DIMplConformanceTests.test_signed_zero) ... ok
+test_syntax_case_precedence_and_implicit_stop (test_dimc_conformance.DIMplConformanceTests.test_syntax_case_precedence_and_implicit_stop) ... ok
 test_dimpl (test_examples.ExampleTests.test_dimpl) ... ok
 test_handwritten (test_examples.ExampleTests.test_handwritten) ... ok
 test_published_generated (test_examples.ExampleTests.test_published_generated) ... ok
 test_roundtrip (test_future.FutureTests.test_roundtrip) ... skipped 'Decompiler not implemented'
 
 ----------------------------------------------------------------------
-Ran 17 tests in 82.634s
+Ran 40 tests in 85.869s
 
 OK (skipped=1)
