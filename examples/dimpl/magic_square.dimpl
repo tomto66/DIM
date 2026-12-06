@@ -1,0 +1,123 @@
+REM Magic square generator
+REM DIMpl 1.3
+REM No input; outputs nine numbers per solution
+REM Each number 1 through 9 occurs once; all lines sum to 15
+
+LET A = 1
+LABEL LOOPA
+IF A > 9 THEN GOTO DONE
+    LET B = 1
+    LABEL LOOPB
+    IF B > 9 THEN GOTO NEXTA
+    IF B = A THEN GOTO NEXTB
+        LET C = 1
+        LABEL LOOPC
+        IF C > 9 THEN GOTO NEXTB
+        IF C = A THEN GOTO NEXTC
+        IF C = B THEN GOTO NEXTC
+        IF A + B + C <> 15 THEN GOTO NEXTC
+            LET D = 1
+            LABEL LOOPD
+            IF D > 9 THEN GOTO NEXTC
+            IF D = A THEN GOTO NEXTD
+            IF D = B THEN GOTO NEXTD
+            IF D = C THEN GOTO NEXTD
+                LET E = 1
+                LABEL LOOPE
+                IF E > 9 THEN GOTO NEXTD
+                IF E = A THEN GOTO NEXTE
+                IF E = B THEN GOTO NEXTE
+                IF E = C THEN GOTO NEXTE
+                IF E = D THEN GOTO NEXTE
+                    LET F = 1
+                    LABEL LOOPF
+                    IF F > 9 THEN GOTO NEXTE
+                    IF F = A THEN GOTO NEXTF
+                    IF F = B THEN GOTO NEXTF
+                    IF F = C THEN GOTO NEXTF
+                    IF F = D THEN GOTO NEXTF
+                    IF F = E THEN GOTO NEXTF
+                    IF D + E + F <> 15 THEN GOTO NEXTF
+                        LET G = 1
+                        LABEL LOOPG
+                        IF G > 9 THEN GOTO NEXTF
+                        IF G = A THEN GOTO NEXTG
+                        IF G = B THEN GOTO NEXTG
+                        IF G = C THEN GOTO NEXTG
+                        IF G = D THEN GOTO NEXTG
+                        IF G = E THEN GOTO NEXTG
+                        IF G = F THEN GOTO NEXTG
+                        IF A + D + G <> 15 THEN GOTO NEXTG
+                        IF C + E + G <> 15 THEN GOTO NEXTG
+                            LET H = 1
+                            LABEL LOOPH
+                            IF H > 9 THEN GOTO NEXTG
+                            IF H = A THEN GOTO NEXTH
+                            IF H = B THEN GOTO NEXTH
+                            IF H = C THEN GOTO NEXTH
+                            IF H = D THEN GOTO NEXTH
+                            IF H = E THEN GOTO NEXTH
+                            IF H = F THEN GOTO NEXTH
+                            IF H = G THEN GOTO NEXTH
+                            IF B + E + H <> 15 THEN GOTO NEXTH
+                                LET I = 1
+                                LABEL LOOPI
+                                IF I > 9 THEN GOTO NEXTH
+                                IF I = A THEN GOTO NEXTI
+                                IF I = B THEN GOTO NEXTI
+                                IF I = C THEN GOTO NEXTI
+                                IF I = D THEN GOTO NEXTI
+                                IF I = E THEN GOTO NEXTI
+                                IF I = F THEN GOTO NEXTI
+                                IF I = G THEN GOTO NEXTI
+                                IF I = H THEN GOTO NEXTI
+                                IF G + H + I <> 15 THEN GOTO NEXTI
+                                IF C + F + I <> 15 THEN GOTO NEXTI
+                                IF A + E + I <> 15 THEN GOTO NEXTI
+                                OUTPUT A
+                                OUTPUT B
+                                OUTPUT C
+                                OUTPUT D
+                                OUTPUT E
+                                OUTPUT F
+                                OUTPUT G
+                                OUTPUT H
+                                OUTPUT I
+                                LABEL NEXTI
+                                LET I = I + 1
+                                GOTO LOOPI
+
+                            LABEL NEXTH
+                            LET H = H + 1
+                            GOTO LOOPH
+
+                        LABEL NEXTG
+                        LET G = G + 1
+                        GOTO LOOPG
+
+                    LABEL NEXTF
+                    LET F = F + 1
+                    GOTO LOOPF
+
+                LABEL NEXTE
+                LET E = E + 1
+                GOTO LOOPE
+
+            LABEL NEXTD
+            LET D = D + 1
+            GOTO LOOPD
+
+        LABEL NEXTC
+        LET C = C + 1
+        GOTO LOOPC
+
+    LABEL NEXTB
+    LET B = B + 1
+    GOTO LOOPB
+
+LABEL NEXTA
+LET A = A + 1
+GOTO LOOPA
+
+LABEL DONE
+STOP
