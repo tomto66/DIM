@@ -4,6 +4,8 @@ Only explicitly approved releases receive dated release entries. Development com
 
 ## Unreleased
 
+- Moved the development interpreter to `interpreter/dim.py`; established dedicated tool directory paths.
+
 ### Repository
 - Established version metadata, GPLv3 licensing documentation and source/output header conventions.
 - Separated official release versions from development targets.
