@@ -4,6 +4,8 @@ Only explicitly approved releases receive dated release entries. Development com
 
 ## Unreleased
 
+- Added initial compiler Mode 1 implementation; Modes 2–4 and regression validation remain pending.
+
 ### Compiler 1.3.26 — development scope
 
 The baseline compiler deliberately excludes:
