@@ -4,6 +4,18 @@ Only explicitly approved releases receive dated release entries. Development com
 
 ## Unreleased
 
+### Compiler 1.3.26 — development scope
+
+The baseline compiler deliberately excludes:
+
+- Sophisticated memory layout optimisation.
+- Randomised code generation.
+- Aggressive entanglement strategies.
+- Artificial obfuscation.
+- Optimisation specifically targeting resistance to decompilation.
+
+Modes 3 and 4 will use simple entanglement strategies. Correctness, deterministic output and computational equivalence across all four modes take precedence. These are deliberate scope decisions, not implemented features.
+
 - Moved the development interpreter to `interpreter/dim.py`; established dedicated tool directory paths.
 
 ### Repository
