@@ -17,9 +17,9 @@ def execute(m, inputs=(), limit=2000000):
             return output
     raise AssertionError("Instruction limit exceeded")
 
-def source_run(source, inputs=()):
+def source_run(source, inputs=(), mode=1):
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "test.dim"
-        p.write_text(compile_source(source), encoding="utf-8")
+        p.write_text(compile_source(source, mode), encoding="utf-8")
         return execute(Machine.load(p), inputs)
 
