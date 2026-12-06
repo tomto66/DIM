@@ -1,13 +1,13 @@
 DIM 2
 REM Handwritten worked example from the formal specification
 REM DIM 1.5; expected output: 42.5
-8 0 0
+ARROW 0 0
 10 1 0
 10 2 0
 0 10 10
 2 11 10
-2 2 2
+OUTPUT 2 2
 7 2 4
 8 2 6
 42.5 7 8
-0 2 8
+STOP 2 8
