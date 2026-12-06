@@ -1,8 +1,8 @@
 DIM 2
 REM Handwritten example from the interpreter documentation
 REM DIM 1.5; expected output: 666
-2 0 0
+OUTPUT 0 0
 10 1 0
 20 2 0
-0 3 0
+STOP 3 0
 666 10 20
