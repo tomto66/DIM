@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "inputs": [
+        0
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "inputs": [
+        1
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "inputs": [
+        5
+      ],
+      "expected": [
+        120
+      ]
+    },
+    {
+      "inputs": [
+        10
+      ],
+      "expected": [
+        3628800
+      ]
+    }
+  ]
+}
