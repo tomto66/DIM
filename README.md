@@ -14,9 +14,9 @@ The machine-readable version metadata is maintained in [versions.json](versions.
 | --- | --- |
 | DIM language | 1.5 |
 | DIMpl language | 1.3 |
-| DIM interpreter (dim.py) | 1.5.26 |
-| DIMpl compiler (dimc.py) | 1.3.26 |
-| DIM decompiler (dimd.py) | 1.0.26 |
+| DIM interpreter (interpreter/dim.py) | 1.5.26 |
+| DIMpl compiler (compiler/dimc.py) | 1.3.26 |
+| DIM decompiler (decompiler/dimd.py) | 1.0.26 |
 
 These are the agreed baseline versions for the planned tool implementations, not a claim that the tools have already been released.
 
@@ -56,11 +56,11 @@ The interpreter must provide its own version and supported DIM version through -
 
 ## Planned tools
 
-- dim.py: reference DIM interpreter.
-- dimc.py: DIMpl-to-DIM compiler.
-- dimd.py: DIM decompiler.
+- interpreter/dim.py: reference DIM interpreter.
+- compiler/dimc.py: DIMpl-to-DIM compiler.
+- decompiler/dimd.py: DIM decompiler.
 - examples/: example DIM and DIMpl programs.
-- tests/: regression tests.
+- interpreter/tests/, compiler/tests/, decompiler/tests/: tool-specific regression tests.
 - self-interpreter/: experimental DIM-in-DIM implementations.
 
 ## Licence
