@@ -1,0 +1,3 @@
+REM Output a constant
+OUTPUT 666
+STOP
