@@ -1,0 +1,16 @@
+REM Fibonacci sequence
+REM DIMpl 1.3
+REM Input: upper limit
+REM Output: Fibonacci numbers, including the first exceeding the limit
+
+INPUT MAX
+LET A = 0
+LET B = 1
+
+LABEL LOOP
+OUTPUT A
+IF A > MAX THEN STOP
+LET C = A + B
+LET A = B
+LET B = C
+GOTO LOOP
