@@ -59,7 +59,7 @@ The interpreter must provide its own version and supported DIM version through -
 - [interpreter/dim.py](interpreter/dim.py): reference DIM interpreter, development version 1.5.26.
 - [compiler/dimc.py](compiler/dimc.py): DIMpl-to-DIM compiler, development version 1.3.26, with [four compilation modes](compiler/README.md).
 - decompiler/dimd.py: planned DIM decompiler, development target 1.0.26.
-- [examples/](examples/README.md): five DIMpl programs, 20 actual compiler-generated DIM files and two handwritten DIM programs.
+- [examples/](examples/README.md): four DIMpl programs, 16 actual compiler-generated DIM files and two handwritten DIM programs.
 - [tests/](tests/README.md): local regression tests and [measured example results](tests/results.csv).
 - self-interpreter/: planned experimental DIM-in-DIM implementations.
 

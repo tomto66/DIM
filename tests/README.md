@@ -13,15 +13,15 @@ Each JSON file contains cases with inputs and expected numerical outputs. Fresh 
 
 ## Generate and measure
 
-Run `python generate_examples.py` to regenerate the 20 compiler outputs and independently execute their stored DIM files. It also executes both handwritten examples and writes [results.csv](results.csv). It exits nonzero if any case fails.
+Run `python generate_examples.py` to regenerate the 16 compiler outputs and independently execute their stored DIM files. It also executes both handwritten examples and writes [results.csv](results.csv). It exits nonzero if any case fails.
 
 The CSV records actual outputs and instruction counts (including STOP), dimensions, initial populated cells (explicit entries, including float zeros), distinct Arrows, compiler and interpreter development versions and SHA-256 file hashes. Spatial and allocated temporal cell counts are compile-time layout measurements; entry_rewritten separately reports whether execution changed the entry cell on that run.
 
 ## Recorded development baseline
 
 - DIM 1.5, DIMpl 1.3; compiler 1.3.26 and interpreter 1.5.26 (development).
-- 17 DIMpl cases per mode, 68 compiled-file executions plus two handwritten executions: **70/70 passed** in the generation report.
-- Full regression suite: **39 passed, one decompiler skip**, 40 test methods in total, exit code 0. The suite exercised 68 freshly compiled and 68 published-file cases separately, plus two handwritten cases and the unit tests. See [test-run.txt](test-run.txt).
+- 16 DIMpl cases per mode, 64 compiled-file executions plus two handwritten executions: **66/66 passed** in the retained generation report. These are the unchanged measured rows from the pre-release conformance run; the four compiled constant-output rows were removed with their example files.
+- Full regression suite: **39 passed, one decompiler skip**, 40 test methods in total, exit code 0. The recorded pre-cleanup suite exercised 68 freshly compiled and 68 published-file cases separately, plus two handwritten cases and the unit tests. The current corpus contains 64 cases in each compiler example category; no new run is claimed for this housekeeping change. See [test-run.txt](test-run.txt).
 - No GitHub Actions workflow is configured. Running tests does not release or increment versions.
 
 Passing these cases establishes a development regression baseline, not a proof of equivalence for all possible DIMpl programs or inputs.

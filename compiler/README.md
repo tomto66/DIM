@@ -15,7 +15,7 @@ The compiler identifies lexical loop spans from backward source GOTOs, merges ba
 
 Modes 3 and 4 inherit this allocation unchanged. No additional entanglement optimisation is introduced here. Future entanglement-driven dimensional allocation is deferred.
 
-Strategies are deterministic and intentionally simple. Mode 4 may overwrite the origin, which is not a generated branch target; reload the original DIM file before independent runs. A program with no temporary (e.g. output_666) need not exhibit temporal reuse. Sharing does not guarantee a smaller sparse image: changed coordinate values can require additional populated cells.
+Strategies are deterministic and intentionally simple. Mode 4 may overwrite the origin, which is not a generated branch target; reload the original DIM file before independent runs. A program with no temporary (e.g. a constant OUTPUT statement) need not exhibit temporal reuse. Sharing does not guarantee a smaller sparse image: changed coordinate values can require additional populated cells.
 
 Integer zero cells are omitted because unpopulated memory reads as zero. Float zeros are retained to preserve numerical types. REM metadata identifies the tool, languages, mode, source and allocated shared cells. It remains informational.
 
