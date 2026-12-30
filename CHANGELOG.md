@@ -4,8 +4,17 @@ Only explicitly approved releases receive dated release entries. Development com
 
 ## Unreleased
 
-- Decompiler 1.0.26 remains the next development project; no decompiler has been released.
+- Next decompiler development target: 1.0.27 (not active).
 - Next interpreter and compiler development targets: 1.5.27 and 1.3.27. Neither is active or released yet.
+
+## 2026-12-30 — Decompiler 1.0.26
+
+- Released the standalone DIM 1.5 to DIMpl 1.3 decompiler in `decompiler/dimd.py`.
+- Discover reachable instructions using Cursor, Arrow and abstract memory, independently of compiler layout or REM metadata.
+- Recover computation and control flow, including statically resolvable self-modification and spatial/temporal cell reuse.
+- Emit DIMpl with metadata, address annotations and generated labels/variables. Reject unresolved dynamic decoding and incompatible numerical semantics.
+- Add decompiler regression tests covering the published corpus and handwritten fixtures. See [release notes](releases/decompiler-1.0.26.md).
+- Interpreter and compiler versions and language specifications are unchanged.
 
 ## 2026-12-06 — Interpreter 1.5.26 and compiler 1.3.26
 

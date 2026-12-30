@@ -7,7 +7,7 @@ Run `python run_tests.py` from the repository root. Standard-library unittest on
 - [DIM conformance tests](../interpreter/tests/test_dim_conformance.py) and [DIMpl conformance tests](../compiler/tests/test_dimc_conformance.py): boundary numerics (exact binary64 checks), unusual control flow, self-modifying instructions and interpreter error recovery. See [conformance report](CONFORMANCE.md).
 - [Example tests](test_examples.py): compile and execute all four modes, independently execute the published DIM images, and test the handwritten programs. Published images must also match fresh compiler output byte for byte.
 - Test data: adjacent .tests.json files in [examples/dimpl](../examples/dimpl/) and [examples/dim/handwritten](../examples/dim/handwritten/).
-- [Future functionality](test_future.py): the decompiler remains explicitly skipped.
+- [Decompiler tests](../decompiler/tests/test_dimd.py): decompile the 18 published DIM files, recompile the DIMpl output and compare the numerical outputs for all 66 stored cases. Additional fixtures check geometric transfers, self-modifying code, IF paths and unsupported cases.
 
 Each JSON file contains cases with inputs and expected numerical outputs. Fresh compilation tests use temporary files; the regression suite does not overwrite published examples. Each independent run loads a fresh memory image. Floating-point comparisons use relative tolerance 1e-10 and absolute tolerance 1e-12. The execution limit is 2,000,000 instructions per case.
 
@@ -25,3 +25,8 @@ The CSV records actual outputs and instruction counts (including STOP), dimensio
 - No GitHub Actions workflow is configured. Running tests does not release or increment versions.
 
 Passing these cases establishes the release regression baseline, not a proof of equivalence for all possible DIMpl programs or inputs.
+
+
+## Decompiler 1.0.26 — 2026-12-30
+
+See [release notes](../releases/decompiler-1.0.26.md) and [decompiler test log](decompiler-test-run.txt). The earlier release log above remains historical.

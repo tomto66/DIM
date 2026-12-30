@@ -16,9 +16,9 @@ The machine-readable version metadata is maintained in [versions.json](versions.
 | DIMpl language | 1.3 | — |
 | DIM interpreter (interpreter/dim.py) | 1.5.26 | 1.5.27 (next target) |
 | DIMpl compiler (compiler/dimc.py) | 1.3.26 | 1.3.27 (next target) |
-| DIM decompiler (decompiler/dimd.py) | Not released | 1.0.26 (development) |
+| DIM decompiler (decompiler/dimd.py) | 1.0.26 | 1.0.27 (next target) |
 
-Interpreter 1.5.26 and compiler 1.3.26 were approved for release on 6 December 2026. See the [release notes](releases/2026-12-06.md), the [frozen release branch](https://github.com/tomto66/DIM/tree/release/2026-12-06) and [specification-conformance report](tests/CONFORMANCE.md). The decompiler remains planned.
+Interpreter 1.5.26 and compiler 1.3.26 were approved for release on 6 December 2026. See the [release notes](releases/2026-12-06.md), the [frozen release branch](https://github.com/tomto66/DIM/tree/release/2026-12-06) and [specification-conformance report](tests/CONFORMANCE.md). Decompiler 1.0.26 was approved for release on 30 December 2026. See its [release notes](releases/decompiler-1.0.26.md) and [frozen release branch](https://github.com/tomto66/DIM/tree/release/decompiler-1.0.26).
 
 ### Versioning rules
 
@@ -58,7 +58,7 @@ The interpreter must provide its own version and supported DIM version through -
 
 - [interpreter/dim.py](interpreter/dim.py): reference DIM interpreter, released version 1.5.26.
 - [compiler/dimc.py](compiler/dimc.py): DIMpl-to-DIM compiler, released version 1.3.26, with [four compilation modes](compiler/README.md).
-- decompiler/dimd.py: planned DIM decompiler, development target 1.0.26.
+- [decompiler/dimd.py](decompiler/dimd.py): DIM-to-DIMpl decompiler, released version 1.0.26. See [usage and limitations](decompiler/README.md).
 - [examples/](examples/README.md): four DIMpl programs, 16 actual compiler-generated DIM files and two handwritten DIM programs.
 - [tests/](tests/README.md): local regression tests and [measured example results](tests/results.csv).
 - self-interpreter/: planned experimental DIM-in-DIM implementations.

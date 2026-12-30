@@ -27,8 +27,11 @@
       "file": "decompiler/dimd.py",
       "DIM": "1.5",
       "DIMpl": "1.3",
-      "last_released_version": null,
-      "development_version": "1.0.26"
+      "last_released_version": "1.0.26",
+      "development_version": null,
+      "next_development_version": "1.0.27",
+      "release_date": "2026-12-30",
+      "release_branch": "release/decompiler-1.0.26"
     }
   },
   "website": "https://dimlanguage.wordpress.com",
